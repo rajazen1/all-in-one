@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZenLabs — All in One Application Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="chatbot.css?v=2" />
+<style>
+  :root {
+    --zen-50:  #f0f4ff;
+    --zen-100: #e0eaff;
+    --zen-200: #c7d7fe;
+    --zen-300: #a5b4fc;
+    --zen-400: #818cf8;
+    --zen-500: #6366f1;
+    --zen-600: #4f46e5;
+    --zen-700: #4338ca;
+    --zen-800: #3730a3;
+    --shadow-card: 0 1px 3px 0 rgba(0,0,0,.06), 0 1px 2px -1px rgba(0,0,0,.06);
+    --shadow-card-hover: 0 8px 24px -4px rgba(79,70,229,.18), 0 2px 8px -2px rgba(0,0,0,.08);
+    --shadow-header: 0 1px 0 #e5e7eb;
+    --shadow-sidebar: 1px 0 0 #e5e7eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    background: #f9fafb;
+    color: #111827;
+    background-image:
+      radial-gradient(900px 420px at 85% -10%, rgba(99,102,241,.08), transparent 60%),
+      radial-gradient(700px 380px at -10% 0%, rgba(79,70,229,.06), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+
+  /* ── Sidebar ─────────────────────────────────────────── */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 240px;
+    background: #fff;
+    box-shadow: var(--shadow-sidebar);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-logo {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #f3f4f6;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 16px 2px rgba(99,102,241,.35);
+    flex-shrink: 0;
+  }
+
+  .logo-text { margin-left: 10px; }
+  .logo-text .name { font-weight: 800; font-size: 16px; color: #111827; letter-spacing: -0.02em; }
+  .logo-text .sub  { display: block; font-size: 10px; font-weight: 500; color: #9ca3af; letter-spacing: 0.08em; text-transform: uppercase; margin-top: -2px; }
+
+  .sidebar-nav { flex: 1; overflow-y: auto; padding: 16px 12px; }
+  .section-title { font-size: 10px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; padding: 0 4px; }
+
+  .sidebar-link {
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all .15s;
+    text-decoration: none;
+  }
+  .sidebar-link + .sidebar-link { margin-top: 2px; }
+  .sidebar-link svg { flex-shrink: 0; opacity: .6; transition: opacity .15s; }
+  .sidebar-link:hover { background: #f0f4ff; color: #4338ca; }
+  .sidebar-link:hover svg { opacity: .9; }
+  .sidebar-link.active { background: linear-gradient(135deg, #f0f4ff 0%, #e0eaff 100%); color: #4338ca; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .sidebar-link.active::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 4px; height: 20px;
+    border-radius: 0 9999px 9999px 0;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+  }
+  .sidebar-link.active svg { opacity: 1; color: #4f46e5; }
+
+  .sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .sidebar-footer .status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; color: #6b7280;
+  }
+  .live-dot { position: relative; width: 8px; height: 8px; }
+  .live-dot::before {
+    content: ''; position: absolute; inset: 0; border-radius: 9999px;
+    background: #34d399; animation: pulse-ring 2s ease-out infinite;
+  }
+  .live-dot::after {
+    content: ''; position: absolute; inset: 0; border-radius: 9999px;
+    background: #10b981;
+  }
+
+  /* ── Header ──────────────────────────────────────────── */
+  .header {
+    position: fixed;
+    top: 0; left: 240px; right: 0;
+    height: 60px;
+    background: #fff;
+    box-shadow: var(--shadow-header);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    gap: 16px;
+  }
+  .header-titles { min-width: 0; }
+  .header-titles h1 { font-size: 14px; font-weight: 600; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-titles p  { font-size: 12px; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .header-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .header-search {
+    position: relative;
+    display: flex; align-items: center;
+  }
+  .header-search svg { position: absolute; left: 12px; color: #9ca3af; pointer-events: none; }
+  .header-search input {
+    width: 208px;
+    padding: 6px 12px 6px 34px;
+    font-size: 12px;
+    font-family: inherit;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    outline: none;
+    color: #111827;
+    transition: all .15s;
+  }
+  .header-search input::placeholder { color: #9ca3af; }
+  .header-search input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,.12); }
+
+  .avatar-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 12px 4px 8px;
+    border: 1px solid #f3f4f6;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .avatar-btn:hover { background: #f9fafb; }
+  .avatar {
+    width: 28px; height: 28px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+    color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .avatar-meta { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+  .avatar-meta .who { font-size: 12px; font-weight: 600; color: #374151; }
+  .avatar-meta .live { font-size: 10px; color: #9ca3af; display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+  .avatar-meta .live .live-dot { transform: scale(.75); }
+
+  /* ── Main ────────────────────────────────────────────── */
+  .main {
+    margin-left: 240px;
+    padding: 84px 28px 48px;
+    max-width: 1280px;
+  }
+
+  .page-head { margin-bottom: 20px; }
+  .page-head .title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .page-head h2 { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.02em; }
+  .page-head .gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .page-head p { font-size: 12px; color: #6b7280; margin-top: 4px; }
+
+  .search-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 420px;
+  }
+  .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+  .search-box input {
+    width: 100%;
+    padding: 9px 14px 9px 40px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    outline: none;
+    color: #111827;
+    transition: all .15s;
+  }
+  .search-box input::placeholder { color: #9ca3af; }
+  .search-box input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,.12); }
+
+  .count-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 11px; font-weight: 700;
+    background: #f0f4ff;
+    color: #4338ca;
+    white-space: nowrap;
+  }
+  .count-pill .dot { width: 6px; height: 6px; border-radius: 9999px; background: #6366f1; }
+
+  /* ── Tiles grid ──────────────────────────────────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #f3f4f6;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: all .2s;
+    animation: fade-up .4s cubic-bezier(.16,1,.3,1) both;
+    overflow: hidden;
+  }
+  .tile:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+    border-color: rgba(99,102,241,.25);
+  }
+  .tile:active { transform: translateY(0); }
+
+  .tile::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .tile:hover::after { opacity: 1; }
+
+  .tile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+  .tile-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px -2px var(--accent-glow);
+  }
+  .tile-icon svg { color: #fff; }
+
+  .tile-arrow {
+    width: 30px; height: 30px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #9ca3af;
+    background: #f9fafb;
+    border: 1px solid #f3f4f6;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .tile:hover .tile-arrow {
+    color: #fff;
+    background: var(--accent);
+    border-color: transparent;
+    box-shadow: 0 0 12px 0 var(--accent-glow);
+  }
+
+  .tile-body { min-width: 0; }
+  .tile-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.01em; }
+  .tile-desc { font-size: 12px; color: #6b7280; margin-top: 4px; line-height: 1.5; }
+
+  .tile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    font-size: 10px; font-weight: 600;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+
+  .tile-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .tile-url {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    direction: rtl;
+    text-align: left;
+  }
+  .tile-open {
+    font-size: 11px; font-weight: 700;
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  .tile:hover .tile-open { text-decoration: underline; }
+
+  /* ── Per-app action buttons ────────────────────────────── */
+  .tile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .ta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 1 1 auto;
+    min-width: fit-content;
+    padding: 7px 8px;
+    border: 1px solid #eef0f4;
+    border-radius: 10px;
+    background: #f9fafb;
+    color: #4b5563;
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .ta-btn:hover:not(:disabled):not(.ta-pitch) { border-color: var(--accent-text); color: var(--accent-text); background: var(--tag-bg); }
+  .ta-btn.is-disabled, .ta-btn:disabled { opacity: .38; cursor: not-allowed; }
+  .ta-btn.ta-pitch {
+    border-color: transparent;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px -2px var(--accent-glow);
+  }
+
+  .tag-swa {
+    background: #ecfdf5 !important;
+    color: #047857 !important;
+    border: 1px solid #a7f3d0;
+  }
+  .tag-platform {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 16px;
+    background: #fff;
+    border: 1px solid #f3f4f6;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .empty h3 { font-size: 14px; font-weight: 700; color: #374151; }
+  .empty p  { font-size: 12px; color: #9ca3af; margin-top: 4px; }
+
+  .footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 11px; color: #9ca3af;
+    flex-wrap: wrap;
+  }
+  .footer .brand { font-weight: 600; color: #6b7280; }
+
+  @keyframes pulse-ring {
+    0%   { transform: scale(.9); opacity: .7; }
+    70%  { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(.9); opacity: 0; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .header { left: 0; }
+    .main { margin-left: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .header { padding: 0 16px; }
+    .header-search { display: none; }
+    .avatar-meta { display: none; }
+    .main { padding: 76px 16px 32px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ══════════ Sidebar ══════════ -->
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="#">
+      <div class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="logo-text">
+        <span class="name">ZenLabs</span>
+        <span class="sub">All in One</span>
+      </div>
+    </a>
+
+    <nav class="sidebar-nav">
+      <p class="section-title">Navigation</p>
+      <a class="sidebar-link active" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Applications</span>
+      </a>
+      <a class="sidebar-link" href="#applications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        <span>Platform Hub</span>
+      </a>
+      <a class="sidebar-link" href="#applications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span>Deployments</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status">
+        <span class="live-dot"></span>
+        Azure Container Apps — Live
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ Header ══════════ -->
+  <header class="header">
+    <div class="header-titles">
+      <h1>All in One — Application Hub</h1>
+      <p>Every ZenLabs container application, one launchpad</p>
+    </div>
+    <div class="header-controls">
+      <label class="header-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="headerSearch" type="text" placeholder="Search applications…" />
+      </label>
+      <button class="avatar-btn" type="button">
+        <div class="avatar">ZL</div>
+        <div class="avatar-meta">
+          <span class="who">Platform User</span>
+          <span class="live"><span class="live-dot"></span>Live</span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════ Main ══════════ -->
+  <main class="main" id="applications">
+    <div class="page-head">
+      <div class="title-row">
+        <h2>Applications</h2>
+        <span class="gradient-text" style="font-size:20px;font-weight:800;letter-spacing:-0.02em">·</span>
+        <h2 class="gradient-text">ZenLabs Platform</h2>
+      </div>
+      <p>All container applications deployed on Azure Container Apps. Click any tile to open it in a new tab.</p>
+    </div>
+
+    <div class="search-row">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="tileSearch" type="text" placeholder="Search applications…" autocomplete="off" />
+      </div>
+      <span class="count-pill"><span class="dot"></span><span id="countLabel">24 applications</span></span>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- Digital Onboarding -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#6366f1 0%,#4f46e5 50%,#4338ca 100%); --accent-glow: rgba(99,102,241,.35); --accent-text:#4f46e5; --tag-bg:#f0f4ff; --tag-text:#4338ca; animation-delay:0s"
+         href="https://digital-onboarding-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/dashboard" target="_blank" rel="noopener"
+         data-search="digital onboarding bank account opening kyc aml compliance ai agent">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M3 10h18"/><path d="M7 15h2"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Digital Onboarding</div>
+          <p class="tile-desc">AI-powered, compliance-first bank account opening — KYC/AML, document OCR, risk scoring and instant account creation in under 4 minutes.</p>
+          <div class="tile-tags">
+            <span class="tag">Banking</span>
+            <span class="tag">KYC / AML</span>
+            <span class="tag">AgentFoundry</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">digital-onboarding-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/dashboard</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- ZenArch -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%); --accent-glow: rgba(139,92,246,.35); --accent-text:#6d28d9; --tag-bg:#f3e8ff; --tag-text:#6d28d9; animation-delay:.05s"
+         href="https://zenarc-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="zenarc architecture banking ai compliance platform enterprise">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">ZenArch</div>
+          <p class="tile-desc">ZenArc Banking AI Compliance Platform — enterprise architecture overview, regulatory analysis and compliance agent dashboard.</p>
+          <div class="tile-tags">
+            <span class="tag">Compliance</span>
+            <span class="tag">Architecture</span>
+            <span class="tag">AI Platform</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">zenarc-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Capital Markets -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#14b8a6 0%,#0d9488 100%); --accent-glow: rgba(20,184,166,.35); --accent-text:#0d9488; --tag-bg:#ccfbf1; --tag-text:#0f766e; animation-delay:.1s"
+         href="https://capmarkets-onboard-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/dashboard" target="_blank" rel="noopener"
+         data-search="capital markets onboarding institutional client trading securities">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Capital Markets</div>
+          <p class="tile-desc">Institutional and client onboarding for capital markets — entity classification, document intelligence and trading-ready account setup.</p>
+          <div class="tile-tags">
+            <span class="tag">Capital Markets</span>
+            <span class="tag">Onboarding</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">capmarkets-onboard-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/dashboard</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Merchant Onboarding -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#f97316 0%,#ea580c 100%); --accent-glow: rgba(249,115,22,.35); --accent-text:#ea580c; --tag-bg:#fff7ed; --tag-text:#c2410c; animation-delay:.15s"
+         href="https://merchant-onboard-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/merchant" target="_blank" rel="noopener"
+         data-search="merchant onboarding pos payments processor mdr gateway">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/><path d="M16 4a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2H9a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1"/><path d="M9 4a2 2 0 0 0-2 2v6a2 2 0 0 1-2 2H4"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Merchant Onboarding</div>
+          <p class="tile-desc">Merchant and payment-processor onboarding — POS/MDR journeys, PCI-aware due diligence and automated account activation.</p>
+          <div class="tile-tags">
+            <span class="tag">Merchant</span>
+            <span class="tag">Payments</span>
+            <span class="tag">POS / MDR</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">merchant-onboard-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/merchant</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Payment Orchestrator -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%); --accent-glow: rgba(59,130,246,.35); --accent-text:#1d4ed8; --tag-bg:#eff6ff; --tag-text:#1d4ed8; animation-delay:.2s"
+         href="https://payment-orchestrator-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io" target="_blank" rel="noopener"
+         data-search="payment orchestrator routing transactions rails settlement">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Payment Orchestrator</div>
+          <p class="tile-desc">End-to-end payment orchestration — smart routing across payment rails, transaction monitoring and settlement workflows.</p>
+          <div class="tile-tags">
+            <span class="tag">Orchestration</span>
+            <span class="tag">Transactions</span>
+            <span class="tag">Rails</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">payment-orchestrator-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Assure AI -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#ec4899 0%,#be185d 100%); --accent-glow: rgba(236,72,153,.35); --accent-text:#be185d; --tag-bg:#fdf2f8; --tag-text:#be185d; animation-delay:.25s"
+         href="https://unified-dash-ui.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="assure ai harnessed artificial intelligence assurance observability governance dashboard metrics">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Assure AI</div>
+          <p class="tile-desc">Harnessed AI for your business — unified assurance, observability and governance dashboard across every AI application.</p>
+          <div class="tile-tags">
+            <span class="tag">AI Assurance</span>
+            <span class="tag">Observability</span>
+            <span class="tag">Governance</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">unified-dash-ui.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- License Optimizer -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#f59e0b 0%,#b45309 100%); --accent-glow: rgba(245,158,11,.35); --accent-text:#b45309; --tag-bg:#fffbeb; --tag-text:#b45309; animation-delay:.3s"
+         href="https://license-optimizer.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io" target="_blank" rel="noopener"
+         data-search="license optimizer sam software asset management cost savings tco renewals negotiation oss alternatives">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">License Optimizer</div>
+          <p class="tile-desc">Software asset management with replacement intelligence — usage analysis, OSS alternatives with TCO comparison, renewal negotiation playbooks and AI-bundling audits.</p>
+          <div class="tile-tags">
+            <span class="tag">SAM</span>
+            <span class="tag">Cost Optimization</span>
+            <span class="tag">Renewals</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">license-optimizer.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- RM Portfolio -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#0a7267 0%,#035149 100%); --accent-glow: rgba(3,81,73,.35); --accent-text:#035149; --tag-bg:#f0fdfa; --tag-text:#0f766e; animation-delay:.35s"
+         href="https://comb-rm-portfolio-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="rm portfolio relationship manager wealth clients leads accounts allocation payments governance">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="2" y="7" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3"/><path d="M2 10h20"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">RM Portfolio</div>
+          <p class="tile-desc">Relationship Manager portfolio workspace — leads, clients, portfolio balances, asset allocation, payments and governance in a single view.</p>
+          <div class="tile-tags">
+            <span class="tag">RM Workspace</span>
+            <span class="tag">Portfolio</span>
+            <span class="tag">Wealth</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">comb-rm-portfolio-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- InsureFlow P&C examiner suite -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#0ea5e9 0%,#0369a1 100%); --accent-glow: rgba(14,165,233,.35); --accent-text:#0369a1; --tag-bg:#f0f9ff; --tag-text:#0369a1; animation-delay:.4s"
+         href="https://afi-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="insureflow property casualty p c insurance examiner suite underwriting claims policy review">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">InsureFlow P&amp;C Examiner Suite</div>
+          <p class="tile-desc">Property &amp; casualty insurance examiner suite — automated policy review, underwriting intelligence and claims examination workflows.</p>
+          <div class="tile-tags">
+            <span class="tag">Insurance</span>
+            <span class="tag">P&amp;C</span>
+            <span class="tag">Examiner</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">afi-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- ISO Mapper -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#06b6d4 0%,#0e7490 100%); --accent-glow: rgba(6,182,212,.35); --accent-text:#0e7490; --tag-bg:#ecfeff; --tag-text:#0e7490; animation-delay:.45s"
+         href="https://iso-mapper-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="iso mapper standard codes classes coverage lines insurance compliance mapping">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">ISO Mapper</div>
+          <p class="tile-desc">Maps and normalizes ISO codes, classes and coverage lines across insurance products and compliance frameworks.</p>
+          <div class="tile-tags">
+            <span class="tag">ISO</span>
+            <span class="tag">Mapping</span>
+            <span class="tag">Insurance</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">iso-mapper-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- CCCM -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#64748b 0%,#334155 100%); --accent-glow: rgba(100,116,139,.35); --accent-text:#334155; --tag-bg:#f1f5f9; --tag-text:#334155; animation-delay:.5s"
+         href="https://cccm-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/login" target="_blank" rel="noopener"
+         data-search="cccm client case communication management login">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">CCCM</div>
+          <p class="tile-desc">Centralized client case and communication management — case intake, tracking and client correspondence in one workspace.</p>
+          <div class="tile-tags">
+            <span class="tag">Case Mgmt</span>
+            <span class="tag">Clients</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">cccm-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/login</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Client Servicing Intelligence -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#10b981 0%,#047857 100%); --accent-glow: rgba(16,185,129,.35); --accent-text:#047857; --tag-bg:#ecfdf5; --tag-text:#047857; animation-delay:.55s"
+         href="https://zaf-csi-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/scenarios" target="_blank" rel="noopener"
+         data-search="client servicing intelligence csi scenarios customer service ai">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Client Servicing Intelligence</div>
+          <p class="tile-desc">Scenario-driven client servicing intelligence — AI-assisted insights and workflows for customer service teams.</p>
+          <div class="tile-tags">
+            <span class="tag">CSI</span>
+            <span class="tag">Scenarios</span>
+            <span class="tag">AI</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">zaf-csi-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/scenarios</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- ARIA IDP -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#9333ea 0%,#6b21a8 100%); --accent-glow: rgba(147,51,234,.35); --accent-text:#6b21a8; --tag-bg:#faf5ff; --tag-text:#6b21a8; animation-delay:.6s"
+         href="https://zaf-aria-idp-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="aria idp intelligent document processing extraction classification validation">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">ARIA IDP</div>
+          <p class="tile-desc">ARIA intelligent document processing — automated document extraction, classification and data validation.</p>
+          <div class="tile-tags">
+            <span class="tag">IDP</span>
+            <span class="tag">Documents</span>
+            <span class="tag">AI</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">zaf-aria-idp-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Trade Reconciliation -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#2563eb 0%,#1e3a8a 100%); --accent-glow: rgba(37,99,235,.35); --accent-text:#1e3a8a; --tag-bg:#eff6ff; --tag-text:#1e3a8a; animation-delay:.65s"
+         href="https://zaf-recon-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="trade reconciliation recon matching breaks settlement exceptions">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Trade Reconciliation</div>
+          <p class="tile-desc">Automated trade reconciliation — match trade records across systems, resolve breaks and settlement exceptions.</p>
+          <div class="tile-tags">
+            <span class="tag">Trades</span>
+            <span class="tag">Recon</span>
+            <span class="tag">Ops</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">zaf-recon-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Wealth KYC -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#d97706 0%,#92400e 100%); --accent-glow: rgba(217,119,6,.35); --accent-text:#92400e; --tag-bg:#fffbeb; --tag-text:#92400e; animation-delay:.7s"
+         href="https://zaf-kyx-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="wealth kyc know your customer enhanced due diligence screening">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Wealth KYC</div>
+          <p class="tile-desc">Wealth management KYC — enhanced due diligence, client screening and risk classification for wealth clients.</p>
+          <div class="tile-tags">
+            <span class="tag">Wealth</span>
+            <span class="tag">KYC</span>
+            <span class="tag">Due Diligence</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">zaf-kyx-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- IDP -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%); --accent-glow: rgba(124,58,237,.35); --accent-text:#5b21b6; --tag-bg:#f5f3ff; --tag-text:#5b21b6; animation-delay:.75s"
+         href="https://zaf-idp-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="idp intelligent document processing ocr extraction documents">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">IDP</div>
+          <p class="tile-desc">Intelligent document processing — OCR, structured extraction and validation of business documents.</p>
+          <div class="tile-tags">
+            <span class="tag">IDP</span>
+            <span class="tag">OCR</span>
+            <span class="tag">Extraction</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">zaf-idp-fe.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Agentic Data Explorer -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#ec4899 0%,#9d174d 100%); --accent-glow: rgba(236,72,153,.35); --accent-text:#9d174d; --tag-bg:#fdf2f8; --tag-text:#9d174d; animation-delay:.8s"
+         href="https://amex-nl-to-sql-frontend.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="agentic data explorer natural language sql analytics amex">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Agentic Data Explorer</div>
+          <p class="tile-desc">Natural-language data exploration — ask questions in plain English and explore your data through agentic SQL.</p>
+          <div class="tile-tags">
+            <span class="tag">NL2SQL</span>
+            <span class="tag">Analytics</span>
+            <span class="tag">Agentic</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">amex-nl-to-sql-frontend.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Pricing Intelligence -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#eab308 0%,#a16207 100%); --accent-glow: rgba(234,179,8,.35); --accent-text:#a16207; --tag-bg:#fefce8; --tag-text:#a16207; animation-delay:.85s"
+         href="https://pricing-solution-frontend.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/dashboard" target="_blank" rel="noopener"
+         data-search="pricing intelligence competitive pricing analytics optimization dashboard">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Pricing Intelligence</div>
+          <p class="tile-desc">Pricing intelligence dashboard — competitive pricing analytics and optimization for products and services.</p>
+          <div class="tile-tags">
+            <span class="tag">Pricing</span>
+            <span class="tag">Analytics</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">pricing-solution-frontend.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/dashboard</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Fraud and Forgery Intent Detection -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#dc2626 0%,#991b1b 100%); --accent-glow: rgba(220,38,38,.35); --accent-text:#991b1b; --tag-bg:#fef2f2; --tag-text:#991b1b; animation-delay:.9s"
+         href="https://fraud-intent.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="fraud forgery intent detection ai screening suspicious patterns">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Fraud &amp; Forgery Intent Detection</div>
+          <p class="tile-desc">AI screening for fraudulent patterns, forgery signals and suspicious intent across documents and transactions.</p>
+          <div class="tile-tags">
+            <span class="tag">Fraud</span>
+            <span class="tag">Forgery</span>
+            <span class="tag">Detection</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">fraud-intent.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- AgentMesh (Agentzoo Agent Builder) -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#22c55e 0%,#15803d 100%); --accent-glow: rgba(34,197,94,.35); --accent-text:#15803d; --tag-bg:#f0fdf4; --tag-text:#15803d; animation-delay:.95s"
+         href="https://ca-agentzoo-agent-builder.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="agentmesh agentzoo agent builder visual design compose deploy ai agents">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">AgentMesh</div>
+          <p class="tile-desc">Visual agent builder — design, compose and deploy AI agents for any workflow.</p>
+          <div class="tile-tags">
+            <span class="tag">AgentMesh</span>
+            <span class="tag">Builder</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">ca-agentzoo-agent-builder.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Agentzoo Bfsi -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#4f46e5 0%,#312e81 100%); --accent-glow: rgba(79,70,229,.35); --accent-text:#312e81; --tag-bg:#eef2ff; --tag-text:#312e81; animation-delay:1s"
+         href="https://ca-agentzoo-bfsi.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="agentzoo bfsi banking financial services insurance agents workflows">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Agentzoo BFSI</div>
+          <p class="tile-desc">Agentzoo for BFSI — banking, financial services and insurance agent workflows and use cases.</p>
+          <div class="tile-tags">
+            <span class="tag">BFSI</span>
+            <span class="tag">Banking</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">ca-agentzoo-bfsi.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Agentzoo Gateway -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#fb923c 0%,#c2410c 100%); --accent-glow: rgba(251,146,60,.35); --accent-text:#c2410c; --tag-bg:#fff7ed; --tag-text:#c2410c; animation-delay:1.05s"
+         href="https://ca-agentzoo-gateway.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io" target="_blank" rel="noopener"
+         data-search="agentzoo gateway api routing agent services">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Agentzoo Gateway</div>
+          <p class="tile-desc">Unified API gateway and routing layer for Agentzoo agent services.</p>
+          <div class="tile-tags">
+            <span class="tag">Gateway</span>
+            <span class="tag">API</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">ca-agentzoo-gateway.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Agentzoo Platform -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#14b8a6 0%,#0f766e 100%); --accent-glow: rgba(20,184,166,.35); --accent-text:#0f766e; --tag-bg:#f0fdfa; --tag-text:#0f766e; animation-delay:1.1s"
+         href="https://ca-agentzoo-platform-ops.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io" target="_blank" rel="noopener"
+         data-search="agentzoo platform operations monitoring observability ops console">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">Agentzoo Platform</div>
+          <p class="tile-desc">Agentzoo platform operations — monitoring, observability and ops console for the agent platform.</p>
+          <div class="tile-tags">
+            <span class="tag">Platform</span>
+            <span class="tag">Ops</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">ca-agentzoo-platform-ops.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+      <!-- Smartrm -->
+      <a class="tile" style="--accent: linear-gradient(135deg,#0f766e 0%,#134e4a 100%); --accent-glow: rgba(15,118,110,.35); --accent-text:#134e4a; --tag-bg:#f0fdfa; --tag-text:#134e4a; animation-delay:1.15s"
+         href="https://smartrm.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io/" target="_blank" rel="noopener"
+         data-search="smartrm smart rm relationship manager assistant portfolio intelligence leads">
+        <div class="tile-top">
+          <div class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </div>
+          <span class="tile-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-title">SmartRM</div>
+          <p class="tile-desc">SmartRM — relationship manager assistant with portfolio intelligence, lead management and client 360° views.</p>
+          <div class="tile-tags">
+            <span class="tag">SmartRM</span>
+            <span class="tag">RM</span>
+            <span class="tag">Portfolio</span>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-url">smartrm.bravesky-d9f9eeb7.eastus2.azurecontainerapps.io</span>
+          <span class="tile-open">Open →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="empty" id="emptyState" style="display:none">
+      <h3>No applications found</h3>
+      <p>Try adjusting your search</p>
+    </div>
+
+    <footer class="footer">
+      <span class="brand">ZenLabs · All in One Application Hub</span>
+      <span>Deployed on Azure Container Apps — bravesky-d9f9eeb7 · eastus2</span>
+    </footer>
+  </main>
+
+<script>
+  (function () {
+    const headerSearch = document.getElementById('headerSearch');
+    const tileSearch = document.getElementById('tileSearch');
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('emptyState');
+    const countLabel = document.getElementById('countLabel');
+
+    function applyFilter(q) {
+      const term = (q || '').trim().toLowerCase();
+      const tiles = Array.from(document.querySelectorAll('#grid .tile'));
+      let visible = 0;
+      tiles.forEach(function (tile) {
+        const hay = tile.getAttribute('data-search') + ' ' + tile.textContent;
+        const show = !term || hay.toLowerCase().includes(term);
+        tile.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      grid.style.display = visible ? '' : 'none';
+      empty.style.display = visible ? 'none' : '';
+      countLabel.textContent = visible + (visible === 1 ? ' application' : ' applications');
+    }
+
+    headerSearch.addEventListener('input', function () {
+      tileSearch.value = headerSearch.value;
+      applyFilter(headerSearch.value);
+    });
+    tileSearch.addEventListener('input', function () {
+      headerSearch.value = tileSearch.value;
+      applyFilter(tileSearch.value);
+    });
+    applyFilter('');
+  })();
+</script>
+<script src="apps.js" defer></script>
+<script src="chatbot.js?v=2" defer></script>
+</body>
+</html>
