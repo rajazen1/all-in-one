@@ -20,6 +20,7 @@
       pptx: [
         { label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7BA0287734-B79A-410F-A65F-2FE39A691DC1%7D&file=dig-onboard-deck-sl.pptx&action=edit&mobileredirect=true' },
       ],
+      video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FRetail%5FOnboarding%5FUpdated%201%2Emp4&ct=1787051186586&or=EXCEL%2DWEB%2EBODY%2ENT&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E5d344505%2D0697%2D4b9a%2Db10a%2Dd7f25fc0966d' }],
     },
     'merchant-onboard': {
       ppt: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/doc2.aspx?sourcedoc=%7B40FF3502-527B-4303-951F-0C50551E444E%7D&file=DigitalOnboarding_Merchant_OnePage.pptx&action=edit&mobileredirect=true' }],
@@ -27,23 +28,35 @@
       video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FMerchant%5FOnboarding%201%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E340e6b49%2D8267%2D4c85%2D8f69%2D8a62855d0429&ct=1786960197603&or=Teams%2DHL&ga=1&LOF=1' }],
     },
     'zaf-idp': {
-      ppt: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7BB5081667-AA7B-4C3B-BA1B-B2980A91133A%7D&file=Agent%20Foundry%20-%20IDP.pptx&action=edit&mobileredirect=true' }],
+      ppt: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/t/ADS-MFGDerivco-AgileCoP/IQBnFgi1e6o7TLobspgKkRM6Af7POEXyQlesTvJnLB7AfIg?e=1wF3ln' }],
       pptx: [
         { label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7BDE938C03-0EDF-439B-9DEF-63BB8C265CDD%7D&file=IDP%20-%20BFSI%20Operations.pptx&action=edit&mobileredirect=true' },
       ],
     },
     'payment-orchestrator': {
-      ppt: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7BC4B6843A-64A7-447F-B56F-45B7887363F7%7D&file=Payment%20Orchestration.pptx&action=edit&mobileredirect=true' }],
+      ppt: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/t/ADS-MFGDerivco-AgileCoP/IQA6hLbEp2R_RLVvRbeIc2P3AZydu5u_v5MXtiNxkrPuHZA?e=L7eO8C' }],
+      pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B88E018B6-1B2D-4B83-982B-BB5220B5D6B9%7D&file=Zensar_Payments%20Simplification.pptx&action=edit&mobileredirect=true' }],
+      video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FPay%5FOrchestrator%5FV2%201%2Emp4&ct=1787051364517&or=EXCEL%2DWEB%2EBODY%2ENT&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E6d1f4389%2Df405%2D4c5f%2Db7ba%2Db23c27c9e225' }],
     },
     'zenarc': {
       ppt: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B420959B7-DEAE-4AEB-B887-416B2E9DE616%7D&file=ZenARC_OnePage.pptx&action=edit&mobileredirect=true' }],
+      video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FZenarc%5FDemo%201%2Emp4&ct=1787051272414&or=EXCEL%2DWEB%2EBODY%2ENT&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ec7e6c803%2D3b3a%2D4d73%2Db09f%2D23099782e107' }],
+    },
+    'unified-dash-ui': {
+      video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FAssure%5FAI%5FDemo%5F%2Emp4&ct=1787051299832&or=EXCEL%2DWEB%2EBODY%2ENT&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E4187c407%2Dc996%2D406b%2D8788%2Da23342c769a9' }],
     },
     'capmarkets-onboard': {
       ppt: [{ label: '', url: 'https://zensar-my.sharepoint.com/:p:/p/nikhil_bajaj/IQBbBL38PqG9R4b0Se5O95I1ATZ08MyyZIQ01FHfRrmyZtU?e=MDLX09&isSPOFile=1&ovuser=207c3e32-7115-4ed3-8a55-22f7edb77dc9%2Crajaraman.m%40zensar.com&wdExp=TEAMS-TREATMENT&web=1&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjA3MTYxNjAxNCJ9' }],
+      pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B2A8F1373-7C46-48B1-8BAF-9F4DFE38873C%7D&file=Client_Servicing_Intelligence_Sales_Deck.pptx&action=edit&mobileredirect=true' }],
       video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2Fcap_market_short_video1%201%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D' }],
+    },
+    'corpact': {
+      pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B065AEB97-7E34-4588-8513-D007F9309936%7D&file=Corporate%20Actions%20Intelligence%20-%20Sales%20Deck.pptx&action=edit&mobileredirect=true' }],
+      video: [{ label: '', url: 'https://zensar.sharepoint.com/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/stream.aspx?id=%2Fteams%2FADS%2DMFGDerivco%2DAgileCoP%2FShared%20Documents%2FBanking%20AI%20Demos%2FSales%20Collatorals%2FSales%2DDeck%20and%20Demo%2FCapitalMarket%2FCorporate%20Actions%20Events%20Interpretation%2FCorporate%20Actions%20Intelligence%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ea2841c59%2D3629%2D445f%2Daca1%2D26b5e3ff9d64' }],
     },
     'iso-mapper': {
       ppt: [{ label: '', url: 'https://zensar-my.sharepoint.com/:p:/p/nikhil_bajaj/IQBp5pwRLAf3QKXoDbaouFH3AapKT_Zkh9YiY9EAZfH5wZ8?e=oggYSx&isSPOFile=1&ovuser=207c3e32-7115-4ed3-8a55-22f7edb77dc9%2Crajaraman.m%40zensar.com&wdExp=TEAMS-TREATMENT&web=1&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjA3MTYxNjAxNCJ9' }],
+      pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B073CB138-C796-41B2-9409-233F5BC981A4%7D&file=ISO20022_Agent_Sales_Deck.pptx&action=edit&mobileredirect=true' }],
       video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FISO%5FWrapper%5FShort%5FDemo%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E742dedfe%2Dd441%2D44b4%2D89ff%2D254f9b73bab3&ct=1786960254891&or=Teams%2DHL&ga=1&LOF=1' }],
     },
     'zaf-csi': {
@@ -57,6 +70,15 @@
     'ca-agentzoo-bfsi': {
       pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7BB63CCD9B-6753-4ABC-BDEE-F15E0FC3A0EF%7D&file=BFSI_AI_Portfolio.pptx&action=edit&mobileredirect=true' }],
       video: [{ label: '', url: 'https://zensar-my.sharepoint.com/personal/nikhil_bajaj_zensar_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikhil%5Fbajaj%5Fzensar%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FBFSI%20Demo%20%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ea68d80b8%2Dadd3%2D4083%2Da43c%2D96b5caf9c5ab&ct=1786960250540&or=Teams%2DHL&ga=1' }],
+    },
+    'ca-agentzoo-agent-builder': {
+      video: [{ label: '', url: 'https://zensar.sharepoint.com/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/stream.aspx?id=%2Fteams%2FADS%2DMFGDerivco%2DAgileCoP%2FShared%20Documents%2FBanking%20AI%20Demos%2FSales%20Collatorals%2FSales%2DDeck%20and%20Demo%2FMaster%2FAgentMesh%2D%20Full%20Length%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eb1501aa3%2D85aa%2D4a8c%2D96ad%2D6fe6ad4587a3' }],
+      ppt: [{ label: '', url: 'https://zensar.sharepoint.com/teams/ADS-MFGDerivco-AgileCoP/Shared%20Documents/Forms/AllItems.aspx?id=%2Fteams%2FADS%2DMFGDerivco%2DAgileCoP%2FShared%20Documents%2FBanking%20AI%20Demos%2FSales%20Collatorals%2FSales%2DDeck%20and%20Demo%2FMaster%2FAgentMesh%2DBrochure%2Epdf&parent=%2Fteams%2FADS%2DMFGDerivco%2DAgileCoP%2FShared%20Documents%2FBanking%20AI%20Demos%2FSales%20Collatorals%2FSales%2DDeck%20and%20Demo%2FMaster' }],
+      pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B413814FC-E4C3-4884-AD93-A9C366BAEF35%7D&file=Master_AgentMesh_V1.0.pptx&action=edit&mobileredirect=true' }],
+    },
+    'fraud-intent': {
+      video: [{ label: '', url: 'https://zensar.sharepoint.com/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/stream.aspx?id=%2Fteams%2FADS%2DMFGDerivco%2DAgileCoP%2FShared%20Documents%2FBanking%20AI%20Demos%2FSales%20Collatorals%2FSales%2DDeck%20and%20Demo%2FInsurance%2FFraud%20Analytics%2FUC04%5FFraud%20Detection%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ee4cf23e8%2Dd2f8%2D41cf%2D9595%2D945f1444e7ad' }],
+      pptx: [{ label: '', url: 'https://zensar.sharepoint.com/:p:/r/teams/ADS-MFGDerivco-AgileCoP/_layouts/15/Doc.aspx?sourcedoc=%7B70D6831D-9415-4188-AE81-F63589731841%7D&file=UC04_Fraud%20Analytics.pptx&action=edit&mobileredirect=true' }],
     },
   };
 
